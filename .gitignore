@@ -1,0 +1,16 @@
+# IDE folders
+.vscode/
+.idea/
+
+# PHP configuration (if you want to keep local secrets private)
+# config.php
+# db.php
+
+# OS generated files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Temporary files
+*.log
+*.tmp

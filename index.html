@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AutoNode — Premium Car Marketplace" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,300&family=Barlow+Condensed:wght@300;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚗</text></svg>">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <title>AutoNode — Premium Car Marketplace</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <button id="scroll-top" class="scroll-top"><i class="fas fa-arrow-up"></i></button>
+
+
+
+
+
+
+
+
+    <!-- ▼▼▼ PASTE THIS ENTIRE BLOCK RIGHT HERE ▼▼▼ -->
+    <div class="opening-scene" id="openingScene">
+
+      <canvas id="starCanvas"></canvas>
+      <div class="sky"></div>
+      <div class="moon"></div>
+      <div class="skyline" id="skyline"></div>
+      <div class="horizon-glow"></div>
+      <div class="horizon-line"></div>
+
+      <div class="road">
+        <div class="road-base"></div>
+        <div class="road-wet"></div>
+        <div class="road-edge-l"></div>
+        <div class="road-edge-r"></div>
+        <div class="lane-marks"></div>
+        <div class="road-refl" id="roadRefl"></div>
+      </div>
+
+      <div id="blurLines"></div>
+
+      <div class="shadow-wrap">
+        <div class="car-shadow" id="carShadow"></div>
+      </div>
+
+      <div class="car-stage" id="carStage">
+        <div class="hbeam-wrap" id="hbeamWrap">
+          <div class="hbeam1"></div>
+          <div class="hbeam2"></div>
+        </div>
+        <div class="ex" id="ex1" style="width:22px;height:22px;bottom:36px;left:18px;animation-delay:0s"></div>
+        <div class="ex" id="ex2" style="width:16px;height:16px;bottom:42px;left:14px;animation-delay:0.38s"></div>
+        <div class="ex" id="ex3" style="width:12px;height:12px;bottom:30px;left:22px;animation-delay:0.7s"></div>
+
+        <!-- THE CAR SVG — paste the full <svg>...</svg> from the widget here -->
+
+
+
+        <svg width="580" height="200" viewBox="0 0 580 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bodyPaint" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#32353f" />
+              <stop offset="40%" stop-color="#1c1e26" />
+              <stop offset="100%" stop-color="#0e0f16" />
+            </linearGradient>
+            <linearGradient id="hoodGrad" x1="0" y1="0" x2="0.3" y2="1">
+              <stop offset="0%" stop-color="#3a3d4a" />
+              <stop offset="50%" stop-color="#22242e" />
+              <stop offset="100%" stop-color="#14151c" />
+            </linearGradient>
+            <linearGradient id="glassGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#2a3850" stop-opacity="0.92" />
+              <stop offset="100%" stop-color="#0e1520" stop-opacity="0.98" />
+            </linearGradient>
+            <radialGradient id="wheelRim" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#4a4c54" />
+              <stop offset="40%" stop-color="#2e3038" />
+              <stop offset="100%" stop-color="#0e0f14" />
+            </radialGradient>
+            <radialGradient id="tyre" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#1a1b20" />
+              <stop offset="100%" stop-color="#08090c" />
+            </radialGradient>
+            <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#d0d4e0" />
+              <stop offset="50%" stop-color="#a0a4b0" />
+              <stop offset="100%" stop-color="#888a96" />
+            </linearGradient>
+            <radialGradient id="headlightInner" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fffde8" />
+              <stop offset="40%" stop-color="#fde68a" />
+              <stop offset="80%" stop-color="#c8a96e" />
+              <stop offset="100%" stop-color="#8a6a30" />
+            </radialGradient>
+            <radialGradient id="tailGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ff6040" />
+              <stop offset="50%" stop-color="#cc2200" />
+              <stop offset="100%" stop-color="#660800" />
+            </radialGradient>
+            <linearGradient id="sideRefl" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="rgba(200,210,230,0.0)" />
+              <stop offset="40%" stop-color="rgba(200,210,230,0.12)" />
+              <stop offset="100%" stop-color="rgba(200,210,230,0.0)" />
+            </linearGradient>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="3" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            <filter id="softGlow">
+              <feGaussianBlur stdDeviation="5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            <filter id="headGlow">
+              <feGaussianBlur stdDeviation="4" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Shadow -->
+          <ellipse cx="287" cy="163" rx="240" ry="12" fill="rgba(0,0,0,0.65)" />
+
+          <!-- Body -->
+          <path
+            d="M30 130 Q28 105 42 94 L108 72 Q138 44 184 32 L312 28 Q372 28 402 42 L478 70 Q518 80 534 95 L544 130 Z"
+            fill="url(#bodyPaint)" stroke="#252730" stroke-width="0.8" />
+
+          <!-- Hood -->
+          <path d="M338 32 L480 70 Q518 80 534 96 L544 130 L390 130 L370 70 Z" fill="url(#hoodGrad)" />
+          <path d="M360 65 L520 95" fill="none" stroke="rgba(200,210,230,0.14)" stroke-width="2"
+            stroke-linecap="round" />
+
+          <!-- Rear body -->
+          <path d="M30 130 L100 130 L108 72 Q80 82 60 100 Q40 112 30 130 Z" fill="#181921" />
+          <path d="M38 108 Q55 95 108 72" fill="none" stroke="rgba(200,210,230,0.1)" stroke-width="2" />
+
+          <!-- Roof -->
+          <path d="M162 66 Q175 36 220 28 L312 26 Q348 26 365 38 L390 66 Q330 58 240 56 Q190 56 162 66 Z"
+            fill="#181920" />
+
+          <!-- Windshield -->
+          <path d="M168 64 Q180 38 220 30 L312 28 Q346 28 362 38 L386 64 Q330 57 245 55 Q195 55 168 64 Z"
+            fill="url(#glassGrad)" />
+          <path d="M178 62 Q188 42 220 32 L240 30 Q205 40 190 60 Z" fill="rgba(255,255,255,0.05)" />
+          <line x1="200" y1="36" x2="240" y2="62" stroke="rgba(255,255,255,0.07)" stroke-width="8"
+            stroke-linecap="round" />
+
+          <!-- Rear window -->
+          <path d="M120 65 L162 66 L168 64 Q148 68 120 72 Z" fill="url(#glassGrad)" opacity="0.9" />
+
+          <!-- Door lines -->
+          <line x1="250" y1="30" x2="248" y2="130" stroke="rgba(0,0,0,0.6)" stroke-width="1.2" />
+          <line x1="162" y1="66" x2="160" y2="130" stroke="rgba(0,0,0,0.5)" stroke-width="1" />
+
+          <!-- Side reflection -->
+          <path d="M30 130 Q28 105 42 94 L108 72 L160 130 Z" fill="url(#sideRefl)" />
+
+          <!-- Door handles -->
+          <rect x="135" y="96" width="26" height="5" rx="2.5" fill="url(#chrome)" opacity="0.8" />
+          <rect x="268" y="94" width="26" height="5" rx="2.5" fill="url(#chrome)" opacity="0.8" />
+
+          <!-- Rocker sill -->
+          <rect x="30" y="128" width="514" height="8" rx="2" fill="#10111a" />
+          <rect x="32" y="129" width="510" height="2" rx="1" fill="rgba(200,210,230,0.1)" />
+
+          <!-- Front bumper -->
+          <path d="M475 72 L544 130 L544 148 L530 148 L480 136 L460 120 Z" fill="#161820" />
+          <rect x="482" y="144" width="58" height="4" rx="1" fill="#0a0b10" />
+          <rect x="483" y="144" width="56" height="1.5" rx="0.75" fill="rgba(200,169,110,0.2)" />
+
+          <!-- Grille -->
+          <path d="M490 100 L536 112 L538 128 L490 128 Z" fill="#080a10" stroke="#1a1c24" stroke-width="0.8" />
+          <line x1="491" y1="107" x2="537" y2="115" stroke="#1e2028" stroke-width="1.2" />
+          <line x1="491" y1="113" x2="537" y2="120" stroke="#1e2028" stroke-width="1.2" />
+          <line x1="491" y1="119" x2="537" y2="125" stroke="#1e2028" stroke-width="1.2" />
+          <line x1="504" y1="101" x2="504" y2="128" stroke="#1a1c22" stroke-width="0.8" />
+          <line x1="516" y1="104" x2="516" y2="128" stroke="#1a1c22" stroke-width="0.8" />
+          <line x1="528" y1="107" x2="528" y2="128" stroke="#1a1c22" stroke-width="0.8" />
+          <path d="M490 100 L536 112 L538 128 L490 128 Z" fill="none" stroke="rgba(200,210,230,0.18)"
+            stroke-width="1" />
+
+          <!-- Front badge -->
+          <circle cx="514" cy="99" r="6" fill="rgba(200,169,110,0.15)" stroke="#c8a96e44" stroke-width="1" />
+          <text x="514" y="102.5" text-anchor="middle" font-family="'Barlow Condensed'" font-size="5" font-weight="700"
+            fill="#c8a96e" letter-spacing="0.5">AN</text>
+
+          <!-- Headlight -->
+          <path d="M476 70 L535 88 L538 104 L476 104 Z" fill="#0c0e16" stroke="#c8a96e33" stroke-width="0.8" />
+          <path d="M480 72 Q508 75 532 90" fill="none" stroke="#c8a96e" stroke-width="2" stroke-linecap="round"
+            filter="url(#glow)" />
+          <ellipse cx="508" cy="90" rx="14" ry="9" fill="#0c0e16" stroke="rgba(200,210,230,0.2)" stroke-width="0.8" />
+          <ellipse cx="508" cy="90" rx="10" ry="6.5" fill="url(#headlightInner)" filter="url(#headGlow)" />
+          <ellipse cx="508" cy="90" rx="5" ry="3.5" fill="#fffde8" />
+
+          <!-- Rear bumper -->
+          <path d="M30 130 L30 148 L60 148 L84 136 L100 130 Z" fill="#161820" />
+          <rect x="32" y="142" width="48" height="6" rx="1" fill="#0a0b10" />
+
+          <!-- Tail lights -->
+          <path d="M32 74 L80 74 L100 130 L32 130 Z" fill="#0c0e16" />
+          <path d="M36 78 L36 126" fill="none" stroke="#cc1100" stroke-width="4" stroke-linecap="round"
+            filter="url(#softGlow)" />
+          <rect x="40" y="80" width="28" height="32" rx="3" fill="url(#tailGrad)" opacity="0.9"
+            filter="url(#softGlow)" />
+          <path d="M44 84 L62 84" fill="none" stroke="#ff3311" stroke-width="1.5" stroke-linecap="round" />
+
+          <!-- License plate -->
+          <rect x="38" y="132" width="40" height="14" rx="2" fill="#0e0f14" />
+          <rect x="40" y="133" width="36" height="11" rx="1" fill="#f5f0e8" opacity="0.85" />
+          <text x="58" y="141.5" text-anchor="middle" font-family="'Barlow Condensed'" font-size="6.5" font-weight="700"
+            fill="#1a1a2a">AUTO NODE</text>
+
+          <!-- Exhaust pipes -->
+          <ellipse cx="52" cy="150" rx="6" ry="3.5" fill="#0a0b0e" stroke="url(#chrome)" stroke-width="1" />
+          <ellipse cx="52" cy="150" rx="4" ry="2" fill="#050607" />
+          <ellipse cx="66" cy="150" rx="6" ry="3.5" fill="#0a0b0e" stroke="url(#chrome)" stroke-width="1" />
+          <ellipse cx="66" cy="150" rx="4" ry="2" fill="#050607" />
+
+
+          <!-- Rear Wheel -->
+          <g transform="translate(130,152)">
+            <!-- Tyre -->
+            <circle r="44" fill="#0d0e12" />
+            <circle r="44" fill="none" stroke="#1a1c22" stroke-width="2" />
+            <!-- Tyre highlight -->
+            <path d="M-32,-28 A44,44 0 0,1 32,-28" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="6"
+              stroke-linecap="round" />
+            <!-- Rim -->
+            <circle r="32" fill="#22242c" />
+            <circle r="32" fill="none" stroke="#3a3c44" stroke-width="1" />
+            <!-- Spokes group — rotates around center 0,0 -->
+            <g class="wheel-spin-r">
+              <line x1="0" y1="-12" x2="0" y2="-30" stroke="#505260" stroke-width="5" stroke-linecap="round" />
+              <line x1="11.4" y1="-3.5" x2="28.5" y2="-8.7" stroke="#505260" stroke-width="5" stroke-linecap="round" />
+              <line x1="7" y1="9.6" x2="17.5" y2="24" stroke="#505260" stroke-width="5" stroke-linecap="round" />
+              <line x1="-7" y1="9.6" x2="-17.5" y2="24" stroke="#505260" stroke-width="5" stroke-linecap="round" />
+              <line x1="-11.4" y1="-3.5" x2="-28.5" y2="-8.7" stroke="#505260" stroke-width="5"
+                stroke-linecap="round" />
+            </g>
+            <!-- Centre hub -->
+            <circle r="9" fill="#14151c" stroke="#3a3c44" stroke-width="1" />
+            <circle r="5" fill="#0e0f14" stroke="rgba(200,169,110,0.35)" stroke-width="1" />
+            <circle r="2.5" fill="#c8a96e" opacity="0.6" />
+          </g>
+
+          <!-- Front Wheel -->
+          <!-- Front Wheel -->
+          <g transform="translate(430,152)">
+            <!-- Tyre -->
+            <circle r="44" fill="#0d0e12" />
+            <circle r="44" fill="none" stroke="#1a1c22" stroke-width="2" />
+            <!-- Tyre highlight -->
+            <path d="M-32,-28 A44,44 0 0,1 32,-28" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="6"
+              stroke-linecap="round" />
+            <!-- Hot brake disc glow -->
+            <circle r="28" fill="none" stroke="rgba(200,100,30,0.15)" stroke-width="10" />
+            <!-- Rim -->
+            <circle r="32" fill="#22242c" />
+            <circle r="32" fill="none" stroke="#3a3c44" stroke-width="1" />
+            <!-- Spokes group — rotates around center 0,0 -->
+            <g class="wheel-spin-f">
+              <line x1="0" y1="-12" x2="0" y2="-30" stroke="#505260" stroke-width="5" stroke-linecap="round" />
+              <line x1="11.4" y1="-3.5" x2="28.5" y2="-8.7" stroke="#505260" stroke-width="5" stroke-linecap="round" />
+              <line x1="7" y1="9.6" x2="17.5" y2="24" stroke="#505260" stroke-width="5" stroke-linecap="round" />
+              <line x1="-7" y1="9.6" x2="-17.5" y2="24" stroke="#505260" stroke-width="5" stroke-linecap="round" />
+              <line x1="-11.4" y1="-3.5" x2="-28.5" y2="-8.7" stroke="#505260" stroke-width="5" stroke-linecap="round" />
+            </g>
+            <!-- Centre hub -->
+            <circle r="9" fill="#14151c" stroke="#3a3c44" stroke-width="1" />
+            <circle r="5" fill="#0e0f14" stroke="rgba(200,169,110,0.35)" stroke-width="1" />
+            <circle r="2.5" fill="#c8a96e" opacity="0.6" />
+          </g>
+
+          <!-- Chrome trim -->
+          <path d="M168 64 Q180 38 220 30 L312 28 Q346 28 362 38 L386 64" fill="none" stroke="url(#chrome)"
+            stroke-width="1.2" opacity="0.6" />
+
+          <!-- Badge -->
+          <text x="285" y="122" text-anchor="middle" font-family="'Barlow Condensed'" font-size="8" font-weight="700"
+            letter-spacing="3.5" fill="rgba(200,169,110,0.55)">AUTONODE</text>
+        </svg>
+
+
+
+
+
+
+
+      </div>
+
+      <div class="hud" id="hud">
+        <div class="hud-speed" id="hudSpeed">0</div>
+        <div class="hud-unit">km/h</div>
+      </div>
+
+      <div class="ui-overlay">
+        <div class="ui-badge" id="uiBadge">Egypt's Premium Marketplace</div>
+        <div class="ui-title" id="uiTitle">Drive Your<br><em>Dream</em></div>
+        <div class="ui-sub" id="uiSub">Zero commission · Direct sellers · 1,200+ listings</div>
+        <div class="ui-cta" id="uiCta">
+          <button class="cta-btn" id="enterSiteBtn">Explore Cars</button>
+          <span class="cta-ghost">List My Car →</span>
+        </div>
+      </div>
+
+      <button class="skip-btn" id="skipBtn">Skip Intro ›</button>
+      <div class="progress-bar" id="prog"></div>
+
+    </div>
+    <!-- ▲▲▲ END OF OPENING BLOCK ▲▲▲ -->
+                  <!-- LOGIN MODAL -->
+                  <div id="login-modal" class="modal-bg">
+                    <div class="modal modal-sm">
+                      <button class="close-btn" onclick="closeModal('login-modal')">✕</button>
+                      <h3 data-i18n="login.title">Sign In</h3>
+                      <p class="modal-sub" data-i18n="login.sub">Access your AutoNode account.</p>
+                      <form id="loginForm" onsubmit="event.preventDefault(); handleLogin();">
+                        <div class="form-group">
+                          <label for="login-email" data-i18n="login.email">Email</label>
+                          <input type="email" id="login-email" placeholder="email@example.com" required />
+                        </div>
+                        <div class="form-group">
+                          <label for="login-password" data-i18n="login.password">Password</label>
+                          <input type="password" id="login-password" placeholder="••••••••" required />
+                        </div>
+                        <button type="submit" class="btn-primary full-width" data-i18n="login.btn">Sign In</button>
+                      </form>
+                      <p class="modal-footer-text"><span data-i18n="login.noAccount">No account?</span> <a href="#"
+                          onclick="closeModal('login-modal'); openModal('signup-modal');"
+                          data-i18n="login.register">Register</a></p>
+                    </div>
+                  </div>
+
+                  <!-- SIGNUP MODAL -->
+                  <div id="signup-modal" class="modal-bg">
+                    <div class="modal modal-sm">
+                      <button class="close-btn" onclick="closeModal('signup-modal')">✕</button>
+                      <h3 data-i18n="signup.title">Create Account</h3>
+                      <p class="modal-sub" data-i18n="signup.sub">Join AutoNode — buy and sell with confidence.</p>
+                      <form id="signupForm" onsubmit="event.preventDefault(); handleSignUp();">
+                        <div class="form-group">
+                          <label for="reg-name" data-i18n="signup.name">Full Name</label>
+                          <input type="text" id="reg-name" placeholder="Your name" required />
+                        </div>
+                        <div class="form-group">
+                          <label for="reg-email" data-i18n="signup.email">Email</label>
+                          <input type="email" id="reg-email" placeholder="example@mail.com" required />
+                        </div>
+                        <div class="form-group">
+                          <label for="reg-password" data-i18n="signup.password">Password</label>
+                          <input type="password" id="reg-password" placeholder="••••••••" required />
+                        </div>
+                        <button type="submit" class="btn-primary full-width" data-i18n="signup.btn">Create
+                          Account</button>
+                      </form>
+                      <p class="modal-footer-text"><span data-i18n="signup.hasAccount">Already registered?</span> <a
+                          href="#" onclick="closeModal('signup-modal'); openModal('login-modal');"
+                          data-i18n="signup.signIn">Sign In</a></p>
+                    </div>
+                  </div>
+
+                  <!-- NAVIGATION -->
+                  <header id="site-header">
+                    <nav class="nav-container">
+                      <a href="#" class="logo">
+                        <!-- New Logo in Header -->
+                        <div class="logo-emblem-small">
+                          <div class="emblem-outer-small">
+                            <div class="emblem-inner-small">
+                              <span>A</span><span>N</span>
+                            </div>
+                          </div>
+                        </div>
+                        <span class="logo-a">AUTO</span><span class="logo-b">NODE</span>
+                      </a>
+
+                      <div class="nav-center-links">
+                        <a href="#new-cars" data-i18n="nav.newCars">New Cars</a>
+                        <a href="#used-cars" data-i18n="nav.usedCars">Used Cars</a>
+                        <a href="#listings" data-i18n="nav.browseAll">Browse All</a>
+                        <a href="#how-it-works" data-i18n="nav.howItWorks">How It Works</a>
+                        <a href="#contact" data-i18n="nav.contact">Contact</a>
+                        <!-- <a href="#configurator" class="nav-configurator-link" data-i18n="nav.configurator">⚙ Configurator</a> -->
+                      </div>
+
+                      <div class="nav-right">
+                        <div class="language-selector">
+                          <select id="language-select" onchange="changeLanguage(this.value)" aria-label="Language">
+                            <option value="en">🇺🇸 EN</option>
+                            <option value="ar">🇸🇦 AR</option>
+                            <option value="fr">🇫🇷 FR</option>
+                            <option value="de">🇩🇪 DE</option>
+                            <option value="es">🇪🇸 ES</option>
+                            <option value="zh">🇨🇳 ZH</option>
+                          </select>
+                        </div>
+                        <button class="btn-nav-login" onclick="openModal('login-modal')" data-i18n="nav.signIn">Sign
+                          In</button>
+                        <button class="btn-nav-signup" onclick="openModal('signup-modal')"
+                          data-i18n="nav.register">Register</button>
+                        <button class="btn-sell-nav" onclick="openModal('sell-modal')" data-i18n="nav.listCar">+ List
+                          Car</button>
+                      </div>
+                    </nav>
+
+                    <!-- FILTER BAR -->
+                    <div class="filter-bar">
+                      <div class="filter-bar-inner">
+                        <div class="filter-item">
+                          <label data-i18n="filter.model">Model</label>
+                          <select id="filterModel">
+                            <option value="" data-i18n="filter.allModels">All Models</option>
+                          </select>
+                        </div>
+                        <div class="filter-item">
+                          <label data-i18n="filter.city">City</label>
+                          <select id="filterCity">
+                            <option value="" data-i18n="filter.allCities">All Cities</option>
+                          </select>
+                        </div>
+                        <div class="filter-item">
+                          <label data-i18n="filter.bodyStyle">Body Style</label>
+                          <select id="filterBody">
+                            <option value="" data-i18n="filter.allStyles">All Styles</option>
+                            <option value="SUV">SUV</option>
+                            <option value="Sedan">Sedan</option>
+                            <option value="Hatchback">Hatchback</option>
+                            <option value="Coupe">Coupe</option>
+                            <option value="Pickup">Pickup</option>
+                            <option value="Convertible">Convertible</option>
+                            <option value="Wagon">Wagon</option>
+                          </select>
+                        </div>
+                        <div class="filter-item">
+                          <label data-i18n="filter.fuelType">Fuel Type</label>
+                          <select id="filterFuel" onchange="filterMenuListings()">
+                            <option value="" data-i18n="filter.allFuels">All Fuels</option>
+                            <option value="Petrol">⛽ Petrol</option>
+                            <option value="Diesel">🛢 Diesel</option>
+                            <option value="Electric">⚡ Electric</option>
+                            <option value="Hybrid">🔋 Hybrid</option>
+                          </select>
+                        </div>
+                        <div class="filter-item">
+                          <label data-i18n="filter.budget">Budget (EGP)</label>
+                          <select id="filterBudget">
+                            <option value="">Any Budget</option>
+                            <option value="500000">Up to 500k</option>
+                            <option value="1000000">Up to 1M</option>
+                            <option value="2000000">Up to 2M</option>
+                            <option value="4000000">Up to 4M</option>
+                            <option value="8000000">Up to 8M</option>
+                          </select>
+                        </div>
+                        <button class="filter-reset-btn" onclick="resetMenuFilters()" data-i18n="filter.reset">↺
+                          Reset</button>
+                      </div>
+                    </div>
+                  </header>
+
+                  <main id="main-content">
+
+                    <!-- HERO SECTION with Audi/RR style background -->
+                    <section class="hero">
+                      <div class="hero-bg-overlay"></div>
+                      <!-- Dynamic luxury background -->
+                      <div class="hero-luxury-bg">
+                        <div class="luxury-gradient"></div>
+                        <div class="luxury-particles"></div>
+                        <div class="luxury-car-silhouette"></div>
+                      </div>
+                      <div class="hero-content">
+                        <div class="hero-badge" data-i18n="hero.badge">EGYPT'S PREMIUM MARKETPLACE</div>
+                        <h1 class="hero-title">Drive Your<br><em>Next Chapter.</em></h1>
+                        <p class="hero-sub" data-i18n="hero.sub">Connect directly with sellers. No commissions. No
+                          hidden fees.<br>Just
+                          honest deals on the cars you love.</p>
+                        <div class="hero-actions">
+                          <a href="#listings" class="btn-hero-primary" data-i18n="hero.explore">Explore Cars</a>
+                          <button class="btn-hero-secondary" onclick="openModal('sell-modal')"
+                            data-i18n="hero.sell">Sell My
+                            Car</button>
+                        </div>
+                        <div class="hero-stats">
+                          <div class="stat"><span class="stat-num" id="stat-total">0</span><span class="stat-label"
+                              data-i18n="hero.listings">Listings</span></div>
+                          <div class="stat-divider"></div>
+                          <div class="stat"><span class="stat-num">4</span><span class="stat-label"
+                              data-i18n="hero.fuelTypes">Fuel
+                              Types</span></div>
+                          <div class="stat-divider"></div>
+                          <div class="stat"><span class="stat-num">0%</span><span class="stat-label"
+                              data-i18n="hero.commission">Commission</span></div>
+                        </div>
+                      </div>
+                      <div class="hero-search-bar">
+                        <input type="text" id="searchInput" placeholder="Search make, model, year…"
+                          oninput="filterListings()" data-i18n-placeholder="hero.searchPlaceholder" />
+                        <div class="hero-search-filters">
+                          <select id="filterMake" onchange="filterListings()">
+                            <option value="">All Makes</option>
+                          </select>
+                          <select id="filterYear" onchange="filterListings()">
+                            <option value="">All Years</option>
+                          </select>
+                          <select id="filterPrice" onchange="filterListings()">
+                            <option value="">Any Price</option>
+                            <option value="500000">Under 500k</option>
+                            <option value="1000000">Under 1M</option>
+                            <option value="2000000">Under 2M</option>
+                            <option value="4000000">Under 4M</option>
+                          </select>
+                          <select id="filterCondition" onchange="filterListings()">
+                            <option value="">All Conditions</option>
+                            <option value="New">New</option>
+                            <option value="Excellent">Excellent</option>
+                            <option value="Good">Good</option>
+                            <option value="Fair">Fair</option>
+                          </select>
+                          <button onclick="resetFilters()" class="btn-search-reset">Reset</button>
+                        </div>
+                      </div>
+                    </section>
+
+                    <!-- BRAND CATEGORIES -->
+                    <section class="brands-section">
+                      <div class="section-container">
+                        <div class="section-label" data-i18n="brands.label">Browse by Brand</div>
+                        <h2 class="section-title" data-i18n="brands.title">Premium Brands</h2>
+                        <div id="categories-grid" class="brands-grid"></div>
+                      </div>
+                    </section>
+
+                    <!-- FUEL TYPE CATEGORIES -->
+                    <section class="fuel-section">
+                      <div class="section-container">
+                        <div class="section-label" data-i18n="fuel.label">Shop by Fuel Type</div>
+                        <h2 class="section-title" data-i18n="fuel.title">Find Your Perfect Powertrain</h2>
+                        <div class="fuel-grid">
+                          <div class="fuel-card fuel-petrol" onclick="filterByFuel('Petrol')">
+                            <div class="fuel-icon">⛽</div>
+                            <h3 data-i18n="fuel.petrol">Petrol</h3>
+                            <p data-i18n="fuel.petrolDesc">Classic performance. Wide selection of petrol-powered
+                              vehicles.</p>
+                            <span class="fuel-cta" data-i18n="fuel.browse">Browse Petrol →</span>
+                          </div>
+                          <div class="fuel-card fuel-diesel" onclick="filterByFuel('Diesel')">
+                            <div class="fuel-icon">🛢</div>
+                            <h3 data-i18n="fuel.diesel">Diesel</h3>
+                            <p data-i18n="fuel.dieselDesc">Maximum torque and efficiency. Built for long hauls and heavy
+                              loads.</p>
+                            <span class="fuel-cta" data-i18n="fuel.browseDiesel">Browse Diesel →</span>
+                          </div>
+                          <div class="fuel-card fuel-electric" onclick="filterByFuel('Electric')">
+                            <div class="fuel-icon">⚡</div>
+                            <h3 data-i18n="fuel.electric">Electric</h3>
+                            <p data-i18n="fuel.electricDesc">Zero emissions, instant acceleration. The future is now.
+                            </p>
+                            <span class="fuel-cta" data-i18n="fuel.browseElectric">Browse Electric →</span>
+                          </div>
+                        </div>
+                      </div>
+                    </section>
+                    <!-- FUEL TYPE CATEGORIES END -->
+
+
+
+
+                    <!-- CAR CONFIGURATOR SECTION (Porsche-style) -->
+                    <!-- <section id="configurator" class="configurator-section">
+      <div class="section-container">
+        <div class="section-label">✦ Build Your Dream</div>
+        <h2 class="section-title">Car Configurator</h2>
+        <p class="section-desc">Customize your perfect vehicle — Porsche-style configuration experience.</p>
+        
+        <div class="configurator-container">
+          <div class="configurator-viewer">
+            <div class="configurator-car-display" id="configurator-display">
+              <div class="configurator-placeholder">
+                <i class="fas fa-car"></i>
+                <span>Configure your car to see the preview</span>
+              </div>
+            </div>
+            <div class="configurator-controls">
+              <button class="config-angle-btn" data-angle="front" onclick="changeCarAngle('front')">Front</button>
+              <button class="config-angle-btn" data-angle="side" onclick="changeCarAngle('side')">Side</button>
+              <button class="config-angle-btn" data-angle="rear" onclick="changeCarAngle('rear')">Rear</button>
+              <button class="config-angle-btn" data-angle="interior" onclick="changeCarAngle('interior')">Interior</button>
+            </div>
+          </div>
+          
+          <div class="configurator-options">
+            <h3>Customize Your Build</h3>
+            
+            <div class="config-group">
+              <label>Brand</label>
+              <select id="config-brand" onchange="updateConfigurator()">
+                <option value="">Select Brand</option>
+                <option value="Porsche">Porsche</option>
+                <option value="BMW">BMW</option>
+                <option value="Mercedes-Benz">Mercedes-Benz</option>
+                <option value="Audi">Audi</option>
+                <option value="Rolls-Royce">Rolls-Royce</option>
+                <option value="Bentley">Bentley</option>
+              </select>
+            </div>
+            
+            <div class="config-group">
+              <label>Model</label>
+              <select id="config-model" onchange="updateConfigurator()">
+                <option value="">Select Model</option>
+              </select>
+            </div>
+            
+            <div class="config-group">
+              <label>Exterior Color</label>
+              <div class="color-palette" id="exterior-colors">
+                <div class="color-swatch" style="background:#0a0a0a" data-color="Black" onclick="selectColor('exterior', 'Black', this)"></div>
+                <div class="color-swatch" style="background:#f5f5f7" data-color="White" onclick="selectColor('exterior', 'White', this)"></div>
+                <div class="color-swatch" style="background:#c0c0c0" data-color="Silver" onclick="selectColor('exterior', 'Silver', this)"></div>
+                <div class="color-swatch" style="background:#1a1a6c" data-color="Navy Blue" onclick="selectColor('exterior', 'Navy Blue', this)"></div>
+                <div class="color-swatch" style="background:#8b0000" data-color="Dark Red" onclick="selectColor('exterior', 'Dark Red', this)"></div>
+                <div class="color-swatch" style="background:#1b5e20" data-color="British Green" onclick="selectColor('exterior', 'British Green', this)"></div>
+                <div class="color-swatch" style="background:#b8860b" data-color="Gold" onclick="selectColor('exterior', 'Gold', this)"></div>
+                <div class="color-swatch" style="background:#4a4a4a" data-color="Grey" onclick="selectColor('exterior', 'Grey', this)"></div>
+              </div>
+            </div>
+            
+            <div class="config-group">
+              <label>Interior Color</label>
+              <div class="color-palette" id="interior-colors">
+                <div class="color-swatch" style="background:#1a1a1a" data-color="Black" onclick="selectColor('interior', 'Black', this)"></div>
+                <div class="color-swatch" style="background:#f5f0e8" data-color="Beige" onclick="selectColor('interior', 'Beige', this)"></div>
+                <div class="color-swatch" style="background:#8b4513" data-color="Saddle Brown" onclick="selectColor('interior', 'Saddle Brown', this)"></div>
+                <div class="color-swatch" style="background:#800020" data-color="Burgundy" onclick="selectColor('interior', 'Burgundy', this)"></div>
+                <div class="color-swatch" style="background:#f0f0f0" data-color="White" onclick="selectColor('interior', 'White', this)"></div>
+              </div>
+            </div>
+            
+            <div class="config-group">
+              <label>Wheels</label>
+              <select id="config-wheels" onchange="updateConfigurator()">
+                <option value="">Standard</option>
+                <option value="Sport">Sport (19")</option>
+                <option value="Premium">Premium (20")</option>
+                <option value="Forged">Forged (21")</option>
+                <option value="Carbon">Carbon Fiber (22")</option>
+              </select>
+            </div>
+            
+            <div class="config-group">
+              <label>Trim Level</label>
+              <select id="config-trim" onchange="updateConfigurator()">
+                <option value="">Base</option>
+                <option value="Premium">Premium</option>
+                <option value="Sport">Sport / AMG / M-Sport</option>
+                <option value="Luxury">Luxury / Executive</option>
+                <option value="Performance">Performance / GT</option>
+              </select>
+            </div>
+            
+            <div class="config-summary" id="config-summary">
+              <h4>Build Summary</h4>
+              <div id="summary-content">
+                <p>Select options to see your configuration</p>
+              </div>
+              <button class="btn-primary full-width" onclick="saveConfiguration()">💾 Save Configuration</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  
+
+    <!-- NEW CARS SECTION -->
+                    <section id="new-cars" class="cars-section">
+                      <div class="section-container">
+                        <div class="section-label" data-i18n="newCars.label">Brand New</div>
+                        <div class="section-header-row">
+                          <h2 class="section-title" data-i18n="newCars.title">New Cars</h2>
+                          <a href="#listings" onclick="filterByConditionTab('New')" class="view-all-link"
+                            data-i18n="newCars.viewAll">View All New →</a>
+                        </div>
+                        <div id="new-cars-grid" class="listings-grid"></div>
+                      </div>
+                    </section>
+
+                    <!-- USED CARS SECTION -->
+                    <section id="used-cars" class="cars-section cars-section-alt">
+                      <div class="section-container">
+                        <div class="section-label" data-i18n="usedCars.label">Pre-Owned</div>
+                        <div class="section-header-row">
+                          <h2 class="section-title" data-i18n="usedCars.title">Used Cars</h2>
+                          <a href="#listings" onclick="filterByConditionTab('used')" class="view-all-link"
+                            data-i18n="usedCars.viewAll">View All Used →</a>
+                        </div>
+                        <div id="used-cars-grid" class="listings-grid"></div>
+                      </div>
+                    </section>
+
+                    <!-- ALL LISTINGS -->
+                    <section id="listings" class="cars-section">
+                      <div class="section-container">
+                        <div class="section-label" data-i18n="listings.label">Full Inventory</div>
+                        <div class="section-header-row">
+                          <h2 class="section-title"><span data-i18n="listings.title">All Cars</span> <span
+                              class="car-count-badge" id="car-count">0</span></h2>
+                        </div>
+                        <div id="listings-grid" class="listings-grid" aria-live="polite"></div>
+                        <p id="no-results" class="no-results-msg" style="display:none;" data-i18n="listings.noResults">
+                          No cars found
+                          matching your criteria.</p>
+                      </div>
+                    </section>
+
+                    <!-- HOW IT WORKS -->
+                    <section id="how-it-works" class="how-section">
+                      <div class="section-container">
+                        <div class="section-label" data-i18n="how.label">Simple Process</div>
+                        <h2 class="section-title" data-i18n="how.title">How AutoNode Works</h2>
+                        <div class="steps-grid">
+                          <div class="step-card">
+                            <div class="step-number">01</div>
+                            <div class="step-icon"><i class="fas fa-list-alt"></i></div>
+                            <h4 data-i18n="how.step1Title">List Your Car</h4>
+                            <p data-i18n="how.step1Desc">Fill in details: make, model, year, mileage, fuel type, and
+                              price. Takes under
+                              2 minutes.</p>
+                          </div>
+                          <div class="step-card">
+                            <div class="step-number">02</div>
+                            <div class="step-icon"><i class="fas fa-search"></i></div>
+                            <h4 data-i18n="how.step2Title">Buyers Browse</h4>
+                            <p data-i18n="how.step2Desc">Buyers search and filter by fuel type, brand, budget and
+                              condition to find
+                              their match.</p>
+                          </div>
+                          <div class="step-card">
+                            <div class="step-number">03</div>
+                            <div class="step-icon"><i class="fas fa-phone"></i></div>
+                            <h4 data-i18n="how.step3Title">Get Connected</h4>
+                            <p data-i18n="how.step3Desc">Buyers tap "Get Contact" to reveal seller info — call or
+                              WhatsApp directly.</p>
+                          </div>
+                          <div class="step-card">
+                            <div class="step-number">04</div>
+                            <div class="step-icon"><i class="fas fa-handshake"></i></div>
+                            <h4 data-i18n="how.step4Title">Close the Deal</h4>
+                            <p data-i18n="how.step4Desc">Meet, inspect, and finalize. Zero commission — 100% of the
+                              price goes to you.
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </section>
+
+                    <!-- EV CHARGING MAP -->
+                    <section class="map-section">
+                      <div class="section-container">
+                        <div class="section-label" data-i18n="map.label">For Electric Owners</div>
+                        <h2 class="section-title" data-i18n="map.title">Nearby EV Charging Stations</h2>
+                        <div id="ev-map"></div>
+                      </div>
+                    </section>
+
+                    <!-- CONTACT SECTION -->
+                    <section id="contact" class="contact-section">
+                      <div class="section-container">
+                        <div class="section-label" data-i18n="contact.label">Get In Touch</div>
+                        <h2 class="section-title" data-i18n="contact.title">Contact Us</h2>
+                        <p class="section-desc" data-i18n="contact.desc">Have a question or need help? Our team is here
+                          for you.</p>
+                        <div class="contact-form-wrap">
+                          <form id="contactForm"
+                            onsubmit="event.preventDefault(); handleContactSubmit();">
+                            <div class="form-row">
+                              <div class="form-group">
+                                <label for="contact-name" data-i18n="contact.name">Name</label>
+                                <input type="text" id="contact-name" placeholder="Your full name" required />
+                              </div>
+                              <div class="form-group">
+                                <label for="contact-email" data-i18n="contact.email">Email</label>
+                                <input type="email" id="contact-email" placeholder="your@email.com" required />
+                              </div>
+                            </div>
+                            <div class="form-group">
+                              <label for="contact-message" data-i18n="contact.message">Message</label>
+                              <textarea id="contact-message" rows="5" placeholder="How can we help you?"
+                                required></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary" data-i18n="contact.send">Send Message</button>
+                          </form>
+                        </div>
+                      </div>
+                    </section>
+
+                  </main>
+
+                  <!-- FOOTER -->
+                  <footer class="site-footer">
+                    <div class="footer-inner">
+                      <div class="footer-brand">
+                        <div class="footer-logo">
+                          <div class="logo-emblem-small">
+                            <div class="emblem-outer-small">
+                              <div class="emblem-inner-small">
+                                <span>A</span><span>N</span>
+                              </div>
+                            </div>
+                          </div>
+                          <span class="logo-a">AUTO</span><span class="logo-b">NODE</span>
+                        </div>
+                        <p data-i18n="footer.desc">Egypt's trusted peer-to-peer car marketplace. Buy and sell with
+                          complete confidence.
+                        </p>
+                        <div class="social-links">
+                          <a href="#"><i class="fab fa-facebook"></i></a>
+                          <a href="#"><i class="fab fa-twitter"></i></a>
+                          <a href="#"><i class="fab fa-instagram"></i></a>
+                          <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                      </div>
+                      <div class="footer-cols">
+                        <div class="footer-col">
+                          <h5 data-i18n="footer.marketplace">Marketplace</h5>
+                          <ul>
+                            <li><a href="#new-cars" data-i18n="footer.newCars">New Cars</a></li>
+                            <li><a href="#used-cars" data-i18n="footer.usedCars">Used Cars</a></li>
+                            <li><a href="#listings" data-i18n="footer.browseAll">Browse All</a></li>
+                            <li><a href="#" onclick="filterByFuel('Electric')" data-i18n="footer.electric">Electric
+                                Cars</a></li>
+                          </ul>
+                        </div>
+                        <div class="footer-col">
+                          <h5 data-i18n="footer.company">Company</h5>
+                          <ul>
+                            <li><a href="#how-it-works" data-i18n="footer.how">How It Works</a></li>
+                            <li><a href="#contact" data-i18n="footer.contact">Contact Us</a></li>
+                            <li><a href="#" data-i18n="footer.about">About AutoNode</a></li>
+                          </ul>
+                        </div>
+                        <div class="footer-col">
+                          <h5 data-i18n="footer.support">Support</h5>
+                          <ul>
+                            <li><a href="#">FAQ</a></li>
+                            <li><a href="#" data-i18n="footer.safety">Safety Tips</a></li>
+                            <li><a href="#" data-i18n="footer.terms">Terms of Service</a></li>
+                            <li><a href="#" data-i18n="footer.privacy">Privacy Policy</a></li>
+                          </ul>
+
+                        </div>
+                      </div>
+                    </div>
+                    <div class="footer-bottom">
+                      <p data-i18n="footer.copyright">© 2025 AutoNode — Peer-to-Peer Car Marketplace. All rights
+                        reserved.</p>
+                    </div>
+                  </footer>
+
+                  <!-- SELL MODAL with multiple photo upload -->
+                  <div id="sell-modal" class="modal-bg" role="dialog" aria-modal="true">
+                    <div class="modal modal-lg">
+                      <button class="close-btn" onclick="closeModal('sell-modal')">✕</button>
+                      <h3 data-i18n="sell.title">List Your Car</h3>
+                      <p class="modal-sub" data-i18n="sell.sub">All fields marked * are required.</p>
+                      <form id="list-car-form">
+                        <div class="form-row">
+                          <div class="form-group">
+                            <label for="f-make">Make *</label>
+                            <input type="text" id="f-make" placeholder="e.g. Toyota" required />
+                          </div>
+                          <div class="form-group">
+                            <label for="f-model">Model *</label>
+                            <input type="text" id="f-model" placeholder="e.g. Corolla" required />
+                          </div>
+                        </div>
+                        <div class="form-row">
+                          <div class="form-group">
+                            <label for="f-year">Year *</label>
+                            <input type="number" id="f-year" placeholder="e.g. 2022" required />
+                          </div>
+                          <div class="form-group">
+                            <label for="f-price">Price (EGP) *</label>
+                            <input type="number" id="f-price" placeholder="e.g. 800000" required />
+                          </div>
+                        </div>
+                        <div class="form-row">
+                          <div class="form-group">
+                            <label for="f-fuel">Fuel Type *</label>
+                            <select id="f-fuel" required>
+                              <option value="">Select fuel type</option>
+                              <option value="Petrol">⛽ Petrol</option>
+                              <option value="Diesel">🛢 Diesel</option>
+                              <option value="Electric">⚡ Electric</option>
+                              <option value="Hybrid">🔋 Hybrid</option>
+                            </select>
+                          </div>
+                          <div class="form-group">
+                            <label for="f-condition">Condition *</label>
+                            <select id="f-condition" required>
+                              <option value="">Select condition</option>
+                              <option value="New">New</option>
+                              <option value="Excellent">Excellent</option>
+                              <option value="Good">Good</option>
+                              <option value="Fair">Fair</option>
+                            </select>
+                          </div>
+                        </div>
+                        <div class="form-row">
+                          <div class="form-group">
+                            <label for="f-bodyStyle">Body Style</label>
+                            <select id="f-bodyStyle">
+                              <option value="">Select body style</option>
+                              <option value="SUV">SUV</option>
+                              <option value="Sedan">Sedan</option>
+                              <option value="Hatchback">Hatchback</option>
+                              <option value="Coupe">Coupe</option>
+                              <option value="Pickup">Pickup</option>
+                              <option value="Convertible">Convertible</option>
+                              <option value="Wagon">Wagon</option>
+                            </select>
+                          </div>
+                          <div class="form-group">
+                            <label for="f-color">Color</label>
+                            <input type="text" id="f-color" placeholder="e.g. Black" />
+                          </div>
+                        </div>
+                        <div class="form-row">
+                          <div class="form-group">
+                            <label for="f-interiorColor">Interior Color</label>
+                            <input type="text" id="f-interiorColor" placeholder="e.g. Beige Leather" />
+                          </div>
+                          <div class="form-group">
+                            <label for="f-transmission">Transmission</label>
+                            <select id="f-transmission">
+                              <option value="">Select</option>
+                              <option value="Automatic">Automatic</option>
+                              <option value="Manual">Manual</option>
+                              <option value="CVT">CVT</option>
+                              <option value="DCT">DCT / DSG</option>
+                            </select>
+                          </div>
+                        </div>
+                        <div class="form-group">
+                          <label for="f-location">Location *</label>
+                          <input type="text" id="f-location" placeholder="e.g. Cairo, Nasr City" required />
+                        </div>
+                        <div class="form-group">
+                          <label for="f-mileage">Mileage (km)</label>
+                          <input type="number" id="f-mileage" placeholder="e.g. 45000" />
+                        </div>
+                        <div class="form-group">
+                          <label for="f-desc">Description</label>
+                          <textarea id="f-desc" rows="3" placeholder="Key features, service history, etc."></textarea>
+                        </div>
+                        <div class="form-group">
+                          <label for="f-phone">Your Phone *</label>
+                          <input type="tel" id="f-phone" placeholder="e.g. 01012345678" required />
+                        </div>
+
+                        <!-- MULTIPLE PHOTO UPLOAD -->
+                        <div class="form-group">
+                          <label>Photos (up to 10 images)</label>
+                          <div class="photo-upload-area" id="photo-upload-area">
+                            <div class="photo-upload-zone" onclick="document.getElementById('photo').click()">
+                              <i class="fas fa-cloud-upload-alt"></i>
+                              <span>Click to upload photos</span>
+                              <small>or drag and drop</small>
+                            </div>
+                            <input type="file" id="photo" accept="image/*" multiple onchange="handlePhotoUpload(this)"
+                              style="display:none" />
+                            <div class="photo-previews" id="photo-previews"></div>
+                          </div>
+                        </div>
+
+                        <button type="submit" class="btn-primary full-width">Post Listing</button>
+                      </form>
+                      <p id="form-error" role="alert" style="color:#e74c3c;font-size:13px;margin-top:8px;"></p>
+                    </div>
+                  </div>
+
+                  <!-- IMAGE GALLERY MODAL (Hatla2ee / Dubizzle style) -->
+
+                  <!-- IMAGE GALLERY MODAL محسن -->
+                  <div id="gallery-modal" class="modal-bg gallery-modal-bg">
+                    <div class="gallery-container">
+                      <button class="gallery-close" onclick="closeGallery()">
+                        <i class="fas fa-times"></i>
+                      </button>
+                      <button class="gallery-nav gallery-prev" onclick="navigateGallery(-1)">
+                        <i class="fas fa-chevron-left"></i>
+                      </button>
+                      <button class="gallery-nav gallery-next" onclick="navigateGallery(1)">
+                        <i class="fas fa-chevron-right"></i>
+                      </button>
+                      <div class="gallery-main-image">
+                        <img src="" alt="Car image" id="gallery-img" />
+                      </div>
+                      <div class="gallery-thumbnails" id="gallery-thumbnails"></div>
+                      <div class="gallery-counter" id="gallery-counter">1 / 1</div>
+                    </div>
+                  </div>
+
+
+
+
+
+
+
+                  <div class="gallery-container">
+
+
+                    <!-- CONTACT SELLER MODAL -->
+                    <div id="contact-modal" class="modal-bg">
+                      <div class="modal modal-sm">
+                        <button class="close-btn" onclick="closeModal('contact-modal')">✕</button>
+                        <h3 data-i18n="contactModal.title">Seller Contact Info</h3>
+                        <p class="modal-sub" id="contact-car-title"></p>
+                        <div class="contact-info">
+                          <div class="contact-row">
+                            <span><i class="fas fa-user"></i> <span data-i18n="contactModal.name">Name</span></span>
+                            <strong id="contact-name-display"></strong>
+                          </div>
+                          <div class="contact-row">
+                            <span><i class="fas fa-phone"></i> <span data-i18n="contactModal.phone">Phone</span></span>
+                            <strong id="contact-phone"></strong>
+                          </div>
+                          <div class="contact-row">
+                            <span><i class="fas fa-map-marker-alt"></i> <span
+                                data-i18n="contactModal.location">Location</span></span>
+                            <strong id="contact-location"></strong>
+                          </div>
+                        </div>
+                        <a id="call-btn" href="#" class="btn-primary full-width"><i class="fas fa-phone"></i> <span
+                            data-i18n="contactModal.call">Call Seller</span></a>
+                        <a id="whatsapp-btn" href="#" target="_blank" class="btn-whatsapp full-width"><i
+                            class="fab fa-whatsapp"></i>
+                          WhatsApp</a>
+                        <p class="safety-note" data-i18n="contactModal.safety">⚠ Always meet in a safe, public location.
+                        </p>
+                      </div>
+                    </div>
+
+
+
+
+
+
+
+                    <!-- TOAST -->
+                    <div id="toast" class="toast"><i class="fas fa-check"></i> Listing posted successfully!</div>
+
+                    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+                    <script src="app1.js"></script>
+  </body>
+
+</html>
